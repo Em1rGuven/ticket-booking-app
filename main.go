@@ -1,0 +1,40 @@
+package main
+
+import (
+	"context"
+	"log"
+	"os"
+	"os/signal"
+	"syscall"
+
+	"github.com/Em1rGuven/ticketBooking/booking-service/database"
+	"github.com/Em1rGuven/ticketBooking/booking-service/rooms"
+	booking "github.com/Em1rGuven/ticketBooking/booking-service/service"
+	"google.golang.org/grpc"
+)
+
+type Server struct {
+	grpcServer *grpc.Server
+}
+
+type BookingService struct {
+	booking.UnimplementedBookingServiceServer
+	manager *rooms.Manager
+}
+
+func main() {
+	dc, err := database.NewDatabaseContainer(os.Getenv("DB_URL"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	server := NewServer(dc)
+	go server.Listen(50051)
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	<-ctx.Done()
+	log.Println("Graceful Shutdown started!")
+	server.grpcServer.Stop()
+	dc.Stop()
+}
