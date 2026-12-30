@@ -69,7 +69,7 @@ func (h *HandlerContainer) Register(c *fiber.Ctx) error {
 
 	user, err := h.storage.Register(c.UserContext(), req.Username, req.Password)
 	if err != nil {
-		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
+		return c.Status(400).JSON(fiber.Map{
 			"err": err.Error(),
 		})
 	}
