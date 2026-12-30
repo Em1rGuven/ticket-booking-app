@@ -36,7 +36,7 @@ func (s *Server) handlePay(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusOK).JSON(fiber.Map{"status": "success"})
 }
 
-func (s *Server) Listen(port int) {
+func (s *Server) Listen(port int32) {
 	if err := s.app.Listen(fmt.Sprintf(":%v", port)); err != nil {
 		log.Println(err)
 		return

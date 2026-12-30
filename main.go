@@ -6,6 +6,8 @@ import (
 	"github.com/gofiber/fiber/v2"
 )
 
+const PORT int32 = 7070
+
 type Payment interface {
 	Pay(context.Context) error
 }
@@ -17,5 +19,5 @@ type Server struct {
 
 func main() {
 	server := NewServer()
-	server.Listen(7070)
+	server.Listen(PORT)
 }
