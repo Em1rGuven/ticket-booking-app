@@ -23,7 +23,7 @@ func (d *DatabaseContainer) Register(ctx context.Context, username, password str
 	var userID int
 	err = d.db.QueryRow(
 		ctx,
-		"INSERT INTO users (username, passwordHash) VALUES ($1, $2) RETURNING user_id",
+		"INSERT INTO users (username, password_hash) VALUES ($1, $2) RETURNING user_id",
 		username,
 		string(hashedPassword),
 	).Scan(&userID)

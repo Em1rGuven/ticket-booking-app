@@ -16,8 +16,9 @@ func (d *DatabaseContainer) Login(ctx context.Context, username, password string
 	var (
 		userID       int
 		passwordHash string
+		isAdmin      bool
 	)
-	err := d.db.QueryRow(ctx, "SELECT user_id, passwordHash FROM users WHERE username = $1", username).Scan(&userID, &passwordHash)
+	err := d.db.QueryRow(ctx, "SELECT user_id, password_hash, is_admin FROM users WHERE username = $1", username).Scan(&userID, &passwordHash, &isAdmin)
 	if err != nil {
 		return nil, err
 	}
@@ -28,5 +29,6 @@ func (d *DatabaseContainer) Login(ctx context.Context, username, password string
 	return &types.User{
 		UserID:   userID,
 		Username: username,
+		IsAdmin:  isAdmin,
 	}, nil
 }

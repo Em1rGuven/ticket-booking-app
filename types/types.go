@@ -3,6 +3,7 @@ package types
 type User struct {
 	UserID   int
 	Username string
+	IsAdmin  bool
 }
 
 type LoginRequest struct {

@@ -33,7 +33,7 @@ func (h *HandlerContainer) Login(c *fiber.Ctx) error {
 		})
 	} else if req.Username == "" || req.Password == "" {
 		return c.Status(400).JSON(fiber.Map{
-			"err": errs.InvalidInput,
+			"err": errs.InvalidInput.Error(),
 		})
 	}
 
@@ -44,7 +44,7 @@ func (h *HandlerContainer) Login(c *fiber.Ctx) error {
 		})
 	}
 
-	token, err := CreateToken(user.UserID)
+	token, err := CreateToken(user.UserID, user.IsAdmin)
 	if err != nil {
 		return c.Status(500).JSON(fiber.Map{
 			"err": err.Error(),
@@ -74,7 +74,7 @@ func (h *HandlerContainer) Register(c *fiber.Ctx) error {
 		})
 	}
 
-	token, err := CreateToken(user.UserID)
+	token, err := CreateToken(user.UserID, user.IsAdmin)
 	if err != nil {
 		return c.Status(500).JSON(fiber.Map{
 			"err": err.Error(),
