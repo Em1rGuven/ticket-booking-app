@@ -18,11 +18,14 @@ type Claims struct {
 const check_bearer string = "Bearer "
 
 func CheckMetadata(ctx context.Context) (*Claims, error) {
+	if ctx.Err() != nil {
+		return nil, errs.ConnectionClosed
+	}
 	tokenString, err := GetJWT(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return CheckJWT(tokenString)
+	return CheckJWT(ctx, tokenString)
 }
 
 func GetJWT(ctx context.Context) (string, error) {
@@ -43,7 +46,7 @@ func GetJWT(ctx context.Context) (string, error) {
 	return strings.TrimPrefix(authorization, check_bearer), nil
 }
 
-func CheckJWT(tokenString string) (*Claims, error) {
+func CheckJWT(ctx context.Context, tokenString string) (*Claims, error) {
 	claims := &Claims{}
 
 	token, err := jwt.ParseWithClaims(tokenString, claims, func(token *jwt.Token) (interface{}, error) {
@@ -58,5 +61,5 @@ func CheckJWT(tokenString string) (*Claims, error) {
 	if !token.Valid {
 		return nil, errs.InvalidToken
 	}
-	return claims, err
+	return claims, nil
 }

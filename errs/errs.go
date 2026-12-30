@@ -16,4 +16,7 @@ var (
 	SeatAlreadyTaken           = errors.New("seat already taken")
 	EventExpired               = errors.New("event expired")
 	InvalidSeat                = errors.New("invalid seat")
+	ConnectionClosed           = errors.New("conn closed")
+	InvalidRowColValues        = errors.New("invalid row or col values")
+	InvalidDurationMs          = errors.New("invalid duration ms")
 )

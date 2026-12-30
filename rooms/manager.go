@@ -9,6 +9,12 @@ import (
 	"github.com/Em1rGuven/ticketBooking/booking-service/types"
 )
 
+const (
+	MAX_ROW         int32 = 200
+	MAX_COL         int32 = 200
+	MIN_DURATION_MS       = 1000
+)
+
 type Storage interface {
 	GetEventsDB(ctx context.Context) (events map[string]*Room, err error)
 	AddEventDB(ctx context.Context, data RoomData, durationMs int64) error
@@ -46,6 +52,11 @@ func (m *Manager) GetRoom(roomID string) (*Room, bool) {
 }
 
 func (m *Manager) AddRoomToManager(roomTitle, roomDesc string, row, col int32, durationMs int64) (string, error) {
+	if row <= 0 || col <= 0 || row > MAX_ROW || col > MAX_COL {
+		return "", errs.InvalidRowColValues
+	} else if durationMs < MIN_DURATION_MS {
+		return "", errs.InvalidDurationMs
+	}
 	roomKey := RoomKey{
 		title:       roomTitle,
 		desc:        roomDesc,
