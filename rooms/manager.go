@@ -21,20 +21,28 @@ type Storage interface {
 	BookSeatDB(ctx context.Context, eventID string, userID int, seat Seat) error
 }
 
-type Manager struct {
-	storage  Storage
-	Rooms    map[string]*Room
-	RoomKeys map[RoomKey]struct{}
-	mu       sync.RWMutex
+type ClientPayment interface {
+	Charge(ctx context.Context, userID int, roomID string, seat Seat) error
 }
 
-func NewManager(storage Storage) (*Manager, error) {
+type Manager struct {
+	storage       Storage
+	clientPayment ClientPayment
+	Rooms         map[string]*Room
+	RoomKeys      map[RoomKey]struct{}
+	mu            sync.RWMutex
+}
+
+func NewManager(storage Storage, clientPayment ClientPayment) (*Manager, error) {
 	manager := &Manager{
-		storage:  storage,
-		Rooms:    make(map[string]*Room),
-		RoomKeys: make(map[RoomKey]struct{}),
+		storage:       storage,
+		clientPayment: clientPayment,
+		Rooms:         make(map[string]*Room),
+		RoomKeys:      make(map[RoomKey]struct{}),
 	}
-	rooms, err := manager.storage.GetEventsDB(context.Background())
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	rooms, err := manager.storage.GetEventsDB(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -77,7 +85,9 @@ func (m *Manager) AddRoomToManager(roomTitle, roomDesc string, row, col int32, d
 	m.mu.Unlock()
 
 	data := room.NewRoomData()
-	if err := m.storage.AddEventDB(context.Background(), data, durationMs); err != nil {
+	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+	defer cancel()
+	if err := m.storage.AddEventDB(ctx, data, durationMs); err != nil {
 		m.mu.Lock()
 		delete(m.RoomKeys, roomKey)
 		m.mu.Unlock()
@@ -131,7 +141,16 @@ func (m *Manager) BookSeat(roomID string, userID int, seat Seat) error {
 	if err := room.RoomBookingSeat(userID, seat); err != nil {
 		return err
 	}
-	if err := m.storage.BookSeatDB(context.Background(), roomID, userID, seat); err != nil {
+	paymentCtx, paymentCancel := context.WithTimeout(context.Background(), 4*time.Second)
+	defer paymentCancel()
+	if err := m.clientPayment.Charge(paymentCtx, userID, roomID, seat); err != nil {
+		room.SeatStatus(seat, EMPTY)
+		return err
+	}
+
+	dbCtx, dbCancel := context.WithTimeout(context.Background(), 4*time.Second)
+	defer dbCancel()
+	if err := m.storage.BookSeatDB(dbCtx, roomID, userID, seat); err != nil {
 		room.SeatStatus(seat, EMPTY)
 		return err
 	}

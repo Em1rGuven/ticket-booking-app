@@ -19,4 +19,5 @@ var (
 	ConnectionClosed           = errors.New("conn closed")
 	InvalidRowColValues        = errors.New("invalid row or col values")
 	InvalidDurationMs          = errors.New("invalid duration ms")
+	PaymentFailed              = errors.New("payment failed")
 )

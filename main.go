@@ -8,6 +8,7 @@ import (
 	"syscall"
 
 	"github.com/Em1rGuven/ticketBooking/booking-service/database"
+	"github.com/Em1rGuven/ticketBooking/booking-service/payment"
 	"github.com/Em1rGuven/ticketBooking/booking-service/rooms"
 	booking "github.com/Em1rGuven/ticketBooking/booking-service/service"
 	"google.golang.org/grpc"
@@ -27,7 +28,8 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	server := NewServer(dc)
+	pc := payment.NewPaymentContainer(os.Getenv("PAYMENT_SERVICE_BASE_URL"))
+	server := NewServer(dc, pc)
 	go server.Listen(50051)
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)

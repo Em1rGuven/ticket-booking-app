@@ -7,6 +7,7 @@ import (
 	"os"
 
 	"github.com/Em1rGuven/ticketBooking/booking-service/database"
+	"github.com/Em1rGuven/ticketBooking/booking-service/payment"
 	"github.com/Em1rGuven/ticketBooking/booking-service/rooms"
 	booking "github.com/Em1rGuven/ticketBooking/booking-service/service"
 	"github.com/joho/godotenv"
@@ -23,9 +24,9 @@ func init() {
 	}
 }
 
-func NewServer(dc *database.DatabaseContainer) *Server {
+func NewServer(dc *database.DatabaseContainer, pc *payment.PaymentContainer) *Server {
 	grpcServer := grpc.NewServer()
-	manager, err := rooms.NewManager(dc)
+	manager, err := rooms.NewManager(dc, pc)
 	if err != nil {
 		log.Fatal(err)
 	}
