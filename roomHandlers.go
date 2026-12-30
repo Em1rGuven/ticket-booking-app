@@ -53,6 +53,7 @@ func (b *BookingService) ListRooms(ctx context.Context, req *booking.ListRoomsRe
 
 // Bu fonksiyon çok da gerekli değildi, tasarım hatası
 // Kullanıcıyı odaya bağlamaz, sadece odadaki Snapshot'u alır
+// Client bir odanın görüntüsünü alabilmek için Stream başlatmadan önce kesinlikle bu fonksiyonu çağırmalı
 // Odaya bağlanıp canlı durumları görebilmek ve işlem yapabilmek için hemen arkasından Client bir Stream başlatmalı
 func (b *BookingService) JoinRoom(ctx context.Context, req *booking.JoinRoomRequest) (*booking.JoinRoomResponse, error) {
 	room, ok := b.manager.GetRoom(req.RoomId)
