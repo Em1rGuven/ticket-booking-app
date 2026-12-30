@@ -25,3 +25,7 @@ func NewDatabaseContainer(DB_URL string) (*DatabaseContainer, error) {
 	}
 	return &DatabaseContainer{db: db}, nil
 }
+
+func (d *DatabaseContainer) Close() {
+	d.db.Close()
+}

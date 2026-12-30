@@ -9,6 +9,8 @@ import (
 	"github.com/gofiber/fiber/v2"
 )
 
+const PORT int32 = 7071
+
 type Server struct {
 	app       *fiber.App
 	container *handlers.HandlerContainer
@@ -19,6 +21,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	defer db.Close()
 	server := NewServer(db)
-	server.Listen(7071)
+	server.Listen(PORT)
 }

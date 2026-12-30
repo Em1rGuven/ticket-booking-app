@@ -2,6 +2,8 @@ package main
 
 import (
 	"fmt"
+	"log"
+	"os"
 
 	"github.com/Em1rGuven/ticketBooking/user-service/database"
 	"github.com/Em1rGuven/ticketBooking/user-service/handlers"
@@ -11,6 +13,10 @@ import (
 
 func init() {
 	_ = godotenv.Load(".env")
+	handlers.JWT_SECRET = []byte(os.Getenv("JWT_SECRET"))
+	if len(handlers.JWT_SECRET) == 0 {
+		log.Fatal()
+	}
 }
 
 func NewServer(db *database.DatabaseContainer) *Server {
@@ -28,7 +34,7 @@ func (s *Server) Routes() {
 	s.app.Post("/register", s.container.Register)
 }
 
-func (s *Server) Listen(port int) {
+func (s *Server) Listen(port int32) {
 	if err := s.app.Listen(fmt.Sprintf(":%v", port)); err != nil {
 		return
 	}

@@ -1,8 +1,8 @@
 package types
 
 type User struct {
-	Username string
 	UserID   int
+	Username string
 }
 
 type LoginRequest struct {

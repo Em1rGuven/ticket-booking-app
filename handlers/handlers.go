@@ -8,6 +8,8 @@ import (
 	"github.com/gofiber/fiber/v2"
 )
 
+var JWT_SECRET []byte
+
 type Storage interface {
 	Login(ctx context.Context, username, password string) (*types.User, error)
 	Register(ctx context.Context, username, password string) (*types.User, error)
