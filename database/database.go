@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"github.com/Em1rGuven/ticketBooking/booking-service/rooms"
-	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	_ "embed"
@@ -46,53 +45,56 @@ func (d *DatabaseContainer) GetEventsDB(ctx context.Context) (events map[string]
 	events = make(map[string]*rooms.Room)
 	eventIDs := make([]string, 0)
 	currentTimeMs := time.Now().UnixMilli()
-	var rows pgx.Rows
-	rows, err = d.db.Query(ctx, getEventsQuery, currentTimeMs)
-	if err != nil {
-		return
-	}
 
-	for rows.Next() {
+	eventRows, err := d.db.Query(ctx, getEventsQuery, currentTimeMs)
+	if err != nil {
+		return nil, err
+	}
+	defer eventRows.Close()
+
+	for eventRows.Next() {
 		event := &rooms.Room{
 			Users:  make(map[int]*rooms.Client),
 			Booked: make(map[rooms.Seat]rooms.SeatStatus),
 		}
-		if err = rows.Scan(&event.RoomID, &event.RoomTitle, &event.RoomDesc, &event.TotalRow, &event.TotalCol, &event.Expires); err != nil {
-			return
+		if err = eventRows.Scan(&event.RoomID, &event.RoomTitle, &event.RoomDesc, &event.TotalRow, &event.TotalCol, &event.Expires); err != nil {
+			return nil, err
 		}
 
 		eventIDs = append(eventIDs, event.RoomID)
 		events[event.RoomID] = event
 	}
-	if err = rows.Err(); err != nil {
-		return
+	if err = eventRows.Err(); err != nil {
+		return nil, err
 	}
-	rows.Close()
+	eventRows.Close()
 
 	if len(eventIDs) == 0 {
-		return
+		return events, nil
 	}
-	rows, err = d.db.Query(ctx, seatsQuery, eventIDs)
+
+	seatRows, err := d.db.Query(ctx, seatsQuery, eventIDs)
 	if err != nil {
-		return
+		return nil, err
 	}
-	for rows.Next() {
+	defer seatRows.Close()
+
+	for seatRows.Next() {
 		var (
 			eventID          string
 			seatRow, seatCol int32
 		)
-		if err = rows.Scan(&eventID, &seatRow, &seatCol); err != nil {
-			return
+		if err = seatRows.Scan(&eventID, &seatRow, &seatCol); err != nil {
+			return nil, err
 		}
 		events[eventID].Booked[rooms.Seat{
 			Row: seatRow,
 			Col: seatCol,
 		}] = rooms.BOOKED
 	}
-	if err = rows.Err(); err != nil {
-		return
+	if err = seatRows.Err(); err != nil {
+		return nil, err
 	}
-	rows.Close()
 
-	return
+	return events, nil
 }

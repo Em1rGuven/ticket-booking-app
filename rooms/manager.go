@@ -172,3 +172,13 @@ func (m *Manager) ListAllRooms() ([]RoomData, error) {
 	}
 	return list, nil
 }
+
+func (m *Manager) LeaveClient(userID int, roomID string, target *Client) error {
+	m.mu.RLock()
+	room := m.Rooms[roomID]
+	m.mu.RUnlock()
+	if room == nil {
+		return errs.RoomNotExist
+	}
+	return room.LeaveClient(userID, target)
+}

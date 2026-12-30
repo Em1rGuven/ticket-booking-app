@@ -24,6 +24,7 @@ type Client struct {
 	Stream   types.ClientStream
 	Done     chan struct{}
 	Ch       chan Seat
+	once     sync.Once
 }
 
 type Seat struct {
@@ -91,6 +92,7 @@ func (r *Room) JoinRoom(userID int, stream types.ClientStream) (*Client, error) 
 		Stream: stream,
 		Done:   make(chan struct{}),
 		Ch:     make(chan Seat, min(max(3, r.TotalCol*r.TotalRow), 20)),
+		once:   sync.Once{},
 	}
 	r.Users[userID] = client
 	return client, nil
@@ -104,8 +106,7 @@ func (r *Room) LeaveRoom(userID int) error {
 		return errs.UserNotExist
 	}
 
-	r.Users[userID].IsClosed.Store(true)
-	close(r.Users[userID].Done)
+	r.Users[userID].Close()
 	delete(r.Users, userID)
 	return nil
 }
@@ -166,4 +167,18 @@ func (r *Room) BroadcastDelta(seat Seat) {
 			r.Users[i].NeedSync.Store(true)
 		}
 	}
+}
+
+func (r *Room) LeaveClient(userID int, target *Client) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	cur, ok := r.Users[userID]
+	if !ok || cur != target {
+		return errs.UserNotExist
+	}
+
+	cur.Close()
+	delete(r.Users, userID)
+	return nil
 }

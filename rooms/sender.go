@@ -6,7 +6,15 @@ import (
 	booking "github.com/Em1rGuven/ticketBooking/booking-service/service"
 )
 
+func (c *Client) Close() {
+	c.once.Do(func() {
+		c.IsClosed.Store(true)
+		close(c.Done)
+	})
+}
+
 func (c *Client) Sender(snapshot func() ([]Seat, error)) {
+	defer c.Close()
 	seats := make([]*booking.Seat, 0, 1)
 	for {
 		if c.NeedSync.Swap(false) && snapshot != nil {

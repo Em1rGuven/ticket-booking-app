@@ -20,8 +20,7 @@ func (m *Manager) ExpiredRoomsCycle() {
 				if room.IsExpired() {
 					room.mu.Lock()
 					for _, c := range room.Users {
-						c.IsClosed.Store(true)
-						close(c.Done)
+						c.Close()
 					}
 					clear(room.Users)
 					room.mu.Unlock()

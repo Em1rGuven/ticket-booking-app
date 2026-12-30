@@ -91,11 +91,7 @@ func (b *BookingService) StreamSeatUpdates(req *booking.StreamSeatUpdatesRequest
 	if client, err = b.manager.JoinRoom(claims.UserID, stream, req.RoomId); err != nil {
 		return err
 	}
-	defer func() {
-		if !client.IsClosed.Load() {
-			b.manager.LeaveRoom(claims.UserID, req.RoomId)
-		}
-	}()
+	defer b.manager.LeaveClient(claims.UserID, req.RoomId, client)
 
 	bookedSeats, err := b.manager.BookedSeats(req.RoomId)
 	if err != nil {
