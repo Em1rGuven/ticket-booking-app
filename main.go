@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
 	"github.com/Em1rGuven/ticketBooking/booking-service/database"
 	"github.com/Em1rGuven/ticketBooking/booking-service/payment"
@@ -36,7 +37,17 @@ func main() {
 	defer stop()
 
 	<-ctx.Done()
+	stop()
 	log.Println("Graceful Shutdown started!")
-	server.grpcServer.Stop()
+	done := make(chan struct{})
+	go func() {
+		server.grpcServer.GracefulStop()
+		close(done)
+	}()
+	select {
+	case <-done:
+	case <-time.After(8 * time.Second):
+		server.grpcServer.Stop()
+	}
 	dc.Stop()
 }

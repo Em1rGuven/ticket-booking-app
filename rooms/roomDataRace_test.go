@@ -11,9 +11,10 @@ import (
 
 func TestManagerRoomActions(t *testing.T) {
 	m := Manager{
-		storage:  &mockStorage{},
-		Rooms:    make(map[string]*Room),
-		RoomKeys: make(map[RoomKey]struct{}),
+		storage:       &mockStorage{},
+		clientPayment: &mockPayment{},
+		Rooms:         make(map[string]*Room),
+		RoomKeys:      make(map[RoomKey]struct{}),
 	}
 
 	roomID, err := m.AddRoomToManager("test_room", "a test room", 5, 3, 500000)
