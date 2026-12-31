@@ -162,7 +162,7 @@ func (a *App) ensureBookingClient() (bookingpb.BookingServiceClient, error) {
 
 	conn, err := grpc.NewClient(a.cfg.bookingServiceAddr, grpc.WithTransportCredentials(creds))
 	if err != nil {
-		return nil, fmt.Errorf("cannot login to booking-service: %w", err)
+		return nil, fmt.Errorf("booking servisine bağlanılamadı: %w", err)
 	}
 	a.conn = conn
 	a.bookingClient = bookingpb.NewBookingServiceClient(conn)
@@ -174,7 +174,7 @@ func (a *App) authMetadataContext(base context.Context) (context.Context, error)
 	token := a.token
 	a.mu.Unlock()
 	if token == "" {
-		return nil, errors.New("you must login first")
+		return nil, errors.New("önce giriş yapmalısınız")
 	}
 	return metadata.NewOutgoingContext(base, metadata.Pairs("authorization", "Bearer "+token)), nil
 }
@@ -187,7 +187,7 @@ func (a *App) isCurrentUserAdmin() bool {
 
 func (a *App) ListRooms() ([]RoomSummaryDTO, error) {
 	if a.isCurrentUserAdmin() {
-		return nil, errors.New("admins can only reach the event design page")
+		return nil, errors.New("yönetici hesapları yalnızca etkinlik oluşturma ekranına erişebilir")
 	}
 
 	client, err := a.ensureBookingClient()
@@ -200,7 +200,7 @@ func (a *App) ListRooms() ([]RoomSummaryDTO, error) {
 
 	resp, err := client.ListRooms(ctx, &bookingpb.ListRoomsRequest{})
 	if err != nil {
-		return nil, mapGRPCError(err, "cannot get events list")
+		return nil, mapGRPCError(err, "etkinlik listesi alınamadı")
 	}
 
 	rooms := make([]RoomSummaryDTO, 0, len(resp.GetRooms()))
