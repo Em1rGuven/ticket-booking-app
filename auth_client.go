@@ -32,7 +32,7 @@ type jwtClaims struct {
 func (c *authClient) authenticate(ctx context.Context, baseURL, path, username, password string) (string, jwtClaims, error) {
 	username = strings.TrimSpace(username)
 	if username == "" || password == "" {
-		return "", jwtClaims{}, errors.New("kullanıcı adı ve şifre boş bırakılamaz")
+		return "", jwtClaims{}, errors.New("username or password cannot be empty")
 	}
 
 	url := strings.TrimRight(strings.TrimSpace(baseURL), "/") + path
@@ -52,7 +52,7 @@ func (c *authClient) authenticate(ctx context.Context, baseURL, path, username, 
 
 	resp, err := c.httpClient.Do(req)
 	if err != nil {
-		return "", jwtClaims{}, fmt.Errorf("kullanıcı servisine ulaşılamadı: %w", err)
+		return "", jwtClaims{}, fmt.Errorf("cannot reach user-service: %w", err)
 	}
 	defer resp.Body.Close()
 
@@ -73,7 +73,7 @@ func (c *authClient) authenticate(ctx context.Context, baseURL, path, username, 
 		JWT string `json:"jwt"`
 	}
 	if err := json.Unmarshal(raw, &okPayload); err != nil || okPayload.JWT == "" {
-		return "", jwtClaims{}, errors.New("sunucudan geçersiz giriş yanıtı alındı")
+		return "", jwtClaims{}, errors.New("invalid login req from user-service")
 	}
 
 	claims, err := parseJWTClaims(okPayload.JWT)
@@ -86,15 +86,15 @@ func (c *authClient) authenticate(ctx context.Context, baseURL, path, username, 
 func parseJWTClaims(token string) (jwtClaims, error) {
 	parts := strings.Split(token, ".")
 	if len(parts) != 3 {
-		return jwtClaims{}, errors.New("geçersiz JWT biçimi")
+		return jwtClaims{}, errors.New("invalid JWT type")
 	}
 	payload, err := base64.RawURLEncoding.DecodeString(parts[1])
 	if err != nil {
-		return jwtClaims{}, errors.New("JWT çözümlenemedi")
+		return jwtClaims{}, errors.New("cannot parse JWT")
 	}
 	var claims jwtClaims
 	if err := json.Unmarshal(payload, &claims); err != nil {
-		return jwtClaims{}, errors.New("JWT içeriği okunamadı")
+		return jwtClaims{}, errors.New("cannot read JWT")
 	}
 	return claims, nil
 }

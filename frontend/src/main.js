@@ -863,7 +863,7 @@ function bindAdminEvents() {
                 return;
             }
             if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows < 1 || rows > 200 || cols < 1 || cols > 200) {
-                state.adminMessage = { type: 'error', text: 'Sıra ve sütun sayısı 1 ile 200 arasında tam sayı olmalıdır.' };
+                state.adminMessage = { type: 'error', text: 'Sıra ve sütun sayısı 1 ile 50 arasında tam sayı olmalıdır.' };
                 render();
                 return;
             }

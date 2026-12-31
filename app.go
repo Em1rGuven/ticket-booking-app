@@ -237,7 +237,7 @@ func (a *App) CreateRoom(req CreateRoomInput) (string, error) {
 	if title == "" {
 		return "", errors.New("etkinlik başlığı boş olamaz")
 	}
-	if req.RowCount <= 0 || req.RowCount > 200 || req.ColCount <= 0 || req.ColCount > 200 {
+	if req.RowCount <= 0 || req.RowCount > 50 || req.ColCount <= 0 || req.ColCount > 50 {
 		return "", errors.New("sıra ve sütun sayısı 1 ile 200 arasında olmalıdır")
 	}
 	maxDurationMs := int64(365 * 24 * time.Hour / time.Millisecond)
