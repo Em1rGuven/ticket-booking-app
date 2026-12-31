@@ -15,7 +15,7 @@ func init() {
 	_ = godotenv.Load(".env")
 	handlers.JWT_SECRET = []byte(os.Getenv("JWT_SECRET"))
 	if len(handlers.JWT_SECRET) == 0 {
-		log.Fatal()
+		log.Fatal("JWT_SECRET is empty")
 	}
 }
 
