@@ -18,13 +18,10 @@ func (b *BookingService) BookSeat(ctx context.Context, req *booking.BookSeatRequ
 	}
 
 	if err := b.manager.BookSeat(req.RoomId, claims.UserID, rooms.Seat{Row: req.Seat.Row, Col: req.Seat.Col}); err != nil {
-		return &booking.BookSeatResponse{
-			Status: StatusSpecifizer(err),
-			Seat: &booking.Seat{
-				Row: req.Seat.Row,
-				Col: req.Seat.Col,
-			},
-		}, err
+		if st := StatusSpecifizer(err); st != booking.BookingStatus_BOOKING_STATUS_UNSPECIFIED {
+			return &booking.BookSeatResponse{Status: st, Seat: req.Seat}, nil
+		}
+		return nil, errs.BookingFailed
 	}
 	return &booking.BookSeatResponse{
 		Status: booking.BookingStatus_BOOKING_STATUS_CONFIRMED,

@@ -15,6 +15,7 @@ var (
 	InvalidToken               = errors.New("invalid token")
 	SeatAlreadyTaken           = errors.New("seat already taken")
 	EventExpired               = errors.New("event expired")
+	BookingFailed              = errors.New("booking failed")
 	InvalidSeat                = errors.New("invalid seat")
 	ConnectionClosed           = errors.New("conn closed")
 	InvalidRowColValues        = errors.New("invalid row or col values")
