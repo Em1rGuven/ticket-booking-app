@@ -257,8 +257,8 @@ function renderAuthView() {
 function getCapacityText(rows, cols) {
     const r = Number(rows);
     const c = Number(cols);
-    if (!Number.isInteger(r) || !Number.isInteger(c) || r < 1 || r > 200 || c < 1 || c > 200) {
-        return 'Sıra ve sütun sayısı 1 ile 200 arasında tam sayı olmalıdır.';
+    if (!Number.isInteger(r) || !Number.isInteger(c) || r < 1 || r > 50 || c < 1 || c > 50) {
+        return 'Sıra ve sütun sayısı 1 ile 50 arasında tam sayı olmalıdır.';
     }
     return `Toplam kapasite: <b>${r * c} koltuk</b> (${r} sıra &times; ${c} sütun)`;
 }
@@ -330,12 +330,12 @@ function renderAdminView() {
                         </div>
                         <div class="field-row">
                             <div class="field">
-                                <label for="new-room-rows">Sıra Sayısı (1-200):</label>
-                                <input id="new-room-rows" type="number" min="1" max="200" step="1" value="${escapeHtml(d.rows)}" required ${state.adminBusy ? 'disabled' : ''} />
+                                <label for="new-room-rows">Sıra Sayısı (1-50):</label>
+                                <input id="new-room-rows" type="number" min="1" max="50" step="1" value="${escapeHtml(d.rows)}" required ${state.adminBusy ? 'disabled' : ''} />
                             </div>
                             <div class="field">
-                                <label for="new-room-cols">Sütun Sayısı (1-200):</label>
-                                <input id="new-room-cols" type="number" min="1" max="200" step="1" value="${escapeHtml(d.cols)}" required ${state.adminBusy ? 'disabled' : ''} />
+                                <label for="new-room-cols">Sütun Sayısı (1-50):</label>
+                                <input id="new-room-cols" type="number" min="1" max="50" step="1" value="${escapeHtml(d.cols)}" required ${state.adminBusy ? 'disabled' : ''} />
                             </div>
                         </div>
                         <div class="admin-preview-strip" id="admin-capacity-preview">${getCapacityText(d.rows, d.cols)}</div>
@@ -862,7 +862,7 @@ function bindAdminEvents() {
                 render();
                 return;
             }
-            if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows < 1 || rows > 200 || cols < 1 || cols > 200) {
+            if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows < 1 || rows > 50 || cols < 1 || cols > 50) {
                 state.adminMessage = { type: 'error', text: 'Sıra ve sütun sayısı 1 ile 50 arasında tam sayı olmalıdır.' };
                 render();
                 return;
