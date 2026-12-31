@@ -1,0 +1,4 @@
+*.xml
+*.env
+*.git
+contracts/
