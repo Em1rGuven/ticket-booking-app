@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>BiletMatik</title>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+        <linearGradient id="seatGradFree" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38b85c"/>
+            <stop offset="100%" stop-color="#197032"/>
+        </linearGradient>
+        <linearGradient id="seatGradBooked" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e34a42"/>
+            <stop offset="100%" stop-color="#9e1e18"/>
+        </linearGradient>
+        <linearGradient id="seatGradSelected" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffa929"/>
+            <stop offset="100%" stop-color="#c96b00"/>
+        </linearGradient>
+        <symbol id="seat-icon-free" viewBox="0 0 100 100">
+            <path fill="url(#seatGradFree)" d="M50 7C39 7 32 15 32 28C32 31 32.3 33.5 32.6 35C30.2 34.4 27.6 36.2 27.8 40.5C28 45 30.4 47.6 33.4 47.3C34.5 52.8 36.8 56.8 40.2 59.2L40.2 66.5C40.2 70.6 37.8 73.2 33.5 74.6C23.5 77.7 13 80 10.5 87C9.6 89.5 9.2 91.6 9.2 93.2L90.8 93.2C90.8 91.6 90.4 89.5 89.5 87C87 80 76.5 77.7 66.5 74.6C62.2 73.2 59.8 70.6 59.8 66.5L59.8 59.2C63.2 56.8 65.5 52.8 66.6 47.3C69.6 47.6 72 45 72.2 40.5C72.4 36.2 69.8 34.4 67.4 35C67.7 33.5 68 31 68 28C68 15 61 7 50 7Z"/>
+        </symbol>
+        <symbol id="seat-icon-booked" viewBox="0 0 100 100">
+            <path fill="url(#seatGradBooked)" d="M50 7C39 7 32 15 32 28C32 31 32.3 33.5 32.6 35C30.2 34.4 27.6 36.2 27.8 40.5C28 45 30.4 47.6 33.4 47.3C34.5 52.8 36.8 56.8 40.2 59.2L40.2 66.5C40.2 70.6 37.8 73.2 33.5 74.6C23.5 77.7 13 80 10.5 87C9.6 89.5 9.2 91.6 9.2 93.2L90.8 93.2C90.8 91.6 90.4 89.5 89.5 87C87 80 76.5 77.7 66.5 74.6C62.2 73.2 59.8 70.6 59.8 66.5L59.8 59.2C63.2 56.8 65.5 52.8 66.6 47.3C69.6 47.6 72 45 72.2 40.5C72.4 36.2 69.8 34.4 67.4 35C67.7 33.5 68 31 68 28C68 15 61 7 50 7Z"/>
+        </symbol>
+        <symbol id="seat-icon-selected" viewBox="0 0 100 100">
+            <path fill="url(#seatGradSelected)" d="M50 7C39 7 32 15 32 28C32 31 32.3 33.5 32.6 35C30.2 34.4 27.6 36.2 27.8 40.5C28 45 30.4 47.6 33.4 47.3C34.5 52.8 36.8 56.8 40.2 59.2L40.2 66.5C40.2 70.6 37.8 73.2 33.5 74.6C23.5 77.7 13 80 10.5 87C9.6 89.5 9.2 91.6 9.2 93.2L90.8 93.2C90.8 91.6 90.4 89.5 89.5 87C87 80 76.5 77.7 66.5 74.6C62.2 73.2 59.8 70.6 59.8 66.5L59.8 59.2C63.2 56.8 65.5 52.8 66.6 47.3C69.6 47.6 72 45 72.2 40.5C72.4 36.2 69.8 34.4 67.4 35C67.7 33.5 68 31 68 28C68 15 61 7 50 7Z"/>
+        </symbol>
+    </defs>
+</svg>
+<div id="app"></div>
+<script src="./src/main.js" type="module"></script>
+</body>
+</html>

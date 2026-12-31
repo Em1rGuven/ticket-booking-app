@@ -1,0 +1,30 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: #222222;
+    background-color: #d6dfeb;
+    background-image: repeating-linear-gradient(
+        0deg,
+        #d6dfeb,
+        #d6dfeb 2px,
+        #cfd9e7 2px,
+        #cfd9e7 4px
+    );
+}
+
+button, input, textarea, select {
+    font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+    font-size: 12px;
+}
+
+#app {
+    min-height: 100vh;
+    padding: 12px 14px 20px;
+}

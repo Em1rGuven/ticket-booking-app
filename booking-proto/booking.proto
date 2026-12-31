@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package booking.v1;
+option go_package = "github.com/Em1rGuven/ticketBooking/ticket-client/booking-service;service";
+
+enum BookingStatus {
+    BOOKING_STATUS_UNSPECIFIED = 0;
+    BOOKING_STATUS_CONFIRMED = 1;
+    BOOKING_STATUS_ALREADY_BOOKED = 2;
+    BOOKING_STATUS_EXPIRED = 3;
+    BOOKING_STATUS_INVALID_SEAT = 4;
+}
+
+message Seat {
+    int32 row = 1;
+    int32 col = 2;
+}
+
+message ListRoomsRequest {}
+
+message CreateRoomRequest {
+    string room_title = 1;
+    string room_description = 2;
+    int32  row_count = 3;
+    int32  col_count = 4;
+    int64  duration_ms = 5;
+}
+
+message JoinRoomRequest {
+    string room_id = 1;
+}
+
+message LeaveRoomRequest {
+    string room_id = 1;
+}
+
+message BookSeatRequest {
+    string room_id = 1;
+    Seat   seat = 2;
+}
+
+message StreamSeatUpdatesRequest {
+    string room_id = 1;
+}
+
+service BookingService {
+    rpc ListRooms(ListRoomsRequest) returns (ListRoomsResponse);
+    rpc CreateRoom(CreateRoomRequest) returns (CreateRoomResponse);
+    rpc JoinRoom(JoinRoomRequest) returns (JoinRoomResponse);
+    rpc LeaveRoom(LeaveRoomRequest) returns (LeaveRoomResponse);
+    rpc BookSeat(BookSeatRequest) returns (BookSeatResponse);
+    rpc StreamSeatUpdates(StreamSeatUpdatesRequest) returns (stream StreamSeatUpdatesResponse);
+}
+
+message RoomSummary {
+    string room_id = 1;
+    string room_title = 2;
+    string room_description = 3;
+    int64 expires_at_ms = 4;
+}
+
+message ListRoomsResponse {
+    repeated RoomSummary rooms = 1;
+}
+
+message CreateRoomResponse {
+    string room_id = 1;
+}
+
+message JoinRoomResponse {
+    repeated Seat booked_seats = 1;
+    int32 row_count = 2;
+    int32 col_count = 3;
+    int64 expires_at_ms = 4;
+}
+
+message LeaveRoomResponse {}
+
+message BookSeatResponse {
+    BookingStatus status = 1;
+    Seat          seat = 2;
+}
+
+message StreamSeatUpdatesResponse {
+    repeated Seat seat = 1;
+}
