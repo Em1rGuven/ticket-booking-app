@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
+	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -14,12 +16,27 @@ import (
 	"unicode"
 
 	bookingpb "github.com/Em1rGuven/ticketBooking/ticket-client/booking-service"
+	"github.com/joho/godotenv"
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/metadata"
 )
+
+func init() {
+	_ = godotenv.Load(".env")
+	defaultBookingServiceAddr = os.Getenv("defaultBookingServiceAddr")
+	defaultUserServiceURL = os.Getenv("defaultUserServiceURL")
+	tls := os.Getenv("defaultBookingUseTLS")
+	if tls == "true" {
+		defaultBookingUseTLS = true
+	}
+
+	if tls == "" || defaultBookingServiceAddr == "" || defaultUserServiceURL == "" {
+		log.Fatal(".env cannot be readen")
+	}
+}
 
 type App struct {
 	ctx   context.Context

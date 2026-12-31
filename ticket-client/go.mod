@@ -3,6 +3,7 @@ module github.com/Em1rGuven/ticketBooking/ticket-client
 go 1.26.0
 
 require (
+	github.com/joho/godotenv v1.5.1
 	github.com/wailsapp/wails/v2 v2.12.0
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12

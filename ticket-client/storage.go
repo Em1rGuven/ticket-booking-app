@@ -9,10 +9,10 @@ import (
 	"sync"
 )
 
-const (
-	defaultUserServiceURL     = "http://localhost:7071"
-	defaultBookingServiceAddr = "localhost:50051"
-	defaultBookingUseTLS      = false
+var (
+	defaultUserServiceURL     string
+	defaultBookingServiceAddr string
+	defaultBookingUseTLS      bool
 )
 
 type localStore struct {
