@@ -10,8 +10,8 @@ import (
 )
 
 const (
-	MAX_ROW         int32 = 200
-	MAX_COL         int32 = 200
+	MAX_ROW         int32 = 50
+	MAX_COL         int32 = 50
 	MIN_DURATION_MS       = 1000
 )
 
