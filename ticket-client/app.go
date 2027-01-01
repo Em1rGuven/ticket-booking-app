@@ -64,7 +64,6 @@ func NewApp() *App {
 	return &App{
 		store:      store,
 		auth:       newAuthClient(),
-		cfg:        loadEndpointConfig(),
 		roomsCache: make(map[string]RoomSummaryDTO),
 		tickets:    store.loadTickets(),
 	}
@@ -73,6 +72,7 @@ func NewApp() *App {
 func (a *App) startup(ctx context.Context) {
 	a.mu.Lock()
 	a.ctx = ctx
+	a.cfg = loadEndpointConfig()
 	a.mu.Unlock()
 }
 
