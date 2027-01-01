@@ -85,7 +85,7 @@ func (m *Manager) AddRoomToManager(roomTitle, roomDesc string, row, col int32, d
 	m.mu.Unlock()
 
 	data := room.NewRoomData()
-	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 6*time.Second)
 	defer cancel()
 	if err := m.storage.AddEventDB(ctx, data, durationMs); err != nil {
 		m.mu.Lock()
@@ -141,14 +141,14 @@ func (m *Manager) BookSeat(roomID string, userID int, seat Seat) error {
 	if err := room.RoomBookingSeat(userID, seat); err != nil {
 		return err
 	}
-	paymentCtx, paymentCancel := context.WithTimeout(context.Background(), 4*time.Second)
+	paymentCtx, paymentCancel := context.WithTimeout(context.Background(), 6*time.Second)
 	defer paymentCancel()
 	if err := m.clientPayment.Charge(paymentCtx, userID, roomID, seat); err != nil {
 		room.SeatStatus(seat, EMPTY)
 		return err
 	}
 
-	dbCtx, dbCancel := context.WithTimeout(context.Background(), 4*time.Second)
+	dbCtx, dbCancel := context.WithTimeout(context.Background(), 6*time.Second)
 	defer dbCancel()
 	if err := m.storage.BookSeatDB(dbCtx, roomID, userID, seat); err != nil {
 		room.SeatStatus(seat, EMPTY)
