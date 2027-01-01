@@ -25,7 +25,7 @@ type BookingService struct {
 }
 
 func main() {
-	dc, err := database.NewDatabaseContainer(os.Getenv("DB_URL"))
+	dc, err := database.NewDatabaseContainer(os.Getenv("DATABASE_URL"))
 	if err != nil {
 		log.Fatal(err)
 	}

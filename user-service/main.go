@@ -17,7 +17,7 @@ type Server struct {
 }
 
 func main() {
-	db, err := database.NewDatabaseContainer(os.Getenv("DB_URL"))
+	db, err := database.NewDatabaseContainer(os.Getenv("DATABASE_URL"))
 	if err != nil {
 		log.Fatal(err)
 	}
