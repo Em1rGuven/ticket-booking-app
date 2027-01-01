@@ -40,7 +40,6 @@ func (s *Server) handlePay(c *fiber.Ctx) error {
 
 func (s *Server) Listen(port int32) {
 	if err := s.app.Listen(fmt.Sprintf(":%v", port)); err != nil {
-		log.Println(err)
-		return
+		log.Fatal(err)
 	}
 }
