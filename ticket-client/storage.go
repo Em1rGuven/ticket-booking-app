@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"errors"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -51,6 +52,10 @@ func loadEndpointConfig() endpointConfig {
 	addr, inferredTLS, hasScheme := normalizeGRPCAddr(bookingAddr)
 	if hasScheme {
 		useTLS = inferredTLS
+	}
+
+	if userURL == "" || addr == "" {
+		log.Fatal("missing endpoint configuration: set USER_SERVICE_URL/BOOKING_SERVICE_ADDR or .env defaults")
 	}
 
 	return endpointConfig{

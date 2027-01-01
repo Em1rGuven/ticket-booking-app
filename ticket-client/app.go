@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"log"
 	"os"
 	"sort"
 	"strconv"
@@ -26,15 +25,14 @@ import (
 
 func init() {
 	_ = godotenv.Load(".env")
-	defaultBookingServiceAddr = os.Getenv("defaultBookingServiceAddr")
-	defaultUserServiceURL = os.Getenv("defaultUserServiceURL")
-	tls := os.Getenv("defaultBookingUseTLS")
-	if tls == "true" {
-		defaultBookingUseTLS = true
+	if v := os.Getenv("defaultBookingServiceAddr"); v != "" {
+		defaultBookingServiceAddr = v
 	}
-
-	if tls == "" || defaultBookingServiceAddr == "" || defaultUserServiceURL == "" {
-		log.Fatal(".env cannot be readen")
+	if v := os.Getenv("defaultUserServiceURL"); v != "" {
+		defaultUserServiceURL = v
+	}
+	if v := os.Getenv("defaultBookingUseTLS"); v != "" {
+		defaultBookingUseTLS = v == "true" || v == "1"
 	}
 }
 
