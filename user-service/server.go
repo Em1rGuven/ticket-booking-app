@@ -21,7 +21,9 @@ func init() {
 
 func NewServer(db *database.DatabaseContainer) *Server {
 	server := &Server{
-		app:       fiber.New(),
+		app: fiber.New(fiber.Config{
+			Network: fiber.NetworkTCP,
+		}),
 		container: handlers.NewHandlerContainer(db),
 	}
 	server.Routes()

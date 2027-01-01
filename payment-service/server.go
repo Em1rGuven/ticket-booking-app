@@ -10,7 +10,9 @@ import (
 )
 
 func NewServer() *Server {
-	app := fiber.New()
+	app := fiber.New(fiber.Config{
+		Network: fiber.NetworkTCP,
+	})
 	payment := payment.NewPaymentContainer()
 	server := &Server{app: app, payment: payment}
 	server.Routes()
