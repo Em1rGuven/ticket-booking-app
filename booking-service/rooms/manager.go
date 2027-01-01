@@ -40,7 +40,7 @@ func NewManager(storage Storage, clientPayment ClientPayment) (*Manager, error) 
 		Rooms:         make(map[string]*Room),
 		RoomKeys:      make(map[RoomKey]struct{}),
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 14*time.Second)
 	defer cancel()
 	rooms, err := manager.storage.GetEventsDB(ctx)
 	if err != nil {
