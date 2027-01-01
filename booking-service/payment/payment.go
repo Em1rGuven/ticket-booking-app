@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/Em1rGuven/ticketBooking/booking-service/errs"
@@ -18,7 +19,7 @@ type PaymentContainer struct {
 
 func NewPaymentContainer(baseURL string) *PaymentContainer {
 	return &PaymentContainer{
-		baseURL: baseURL,
+		baseURL: strings.TrimRight(strings.TrimSpace(baseURL), "/"),
 		client:  &http.Client{Timeout: 6 * time.Second},
 	}
 }
