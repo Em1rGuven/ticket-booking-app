@@ -1,0 +1,8 @@
+app = "booking-ticket-payment"
+primary_region = "fra"
+
+[build]
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
