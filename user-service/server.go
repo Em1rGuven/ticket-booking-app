@@ -38,6 +38,6 @@ func (s *Server) Routes() {
 
 func (s *Server) Listen(port int32) {
 	if err := s.app.Listen(fmt.Sprintf(":%v", port)); err != nil {
-		return
+		log.Fatal(err)
 	}
 }
